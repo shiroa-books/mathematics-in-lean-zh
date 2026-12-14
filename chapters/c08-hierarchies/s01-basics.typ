@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "8.1. 基础")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 8.1. 基础
 
 在Lean的所有层次结构的最底层，我们能找到承载数据的类。下面这个类记录了给定类型 `α` 具有一个被称为 `one` 的特殊元素。在现阶段，它没有任何属性。
 
@@ -37,7 +38,7 @@ example (α : Type) [One₁ α] : α := One₁.one
 example (α : Type) [One₁ α] := (One₁.one : α)
 ```
 
-如果您在 #cross-link("/chapters/c03-logic/s06-sequences-and-convergence.typ")[sequences and convergence] 中尝试处理数列的极限时遇到过这个问题，那么您可能已经遇到过这种情况，比如您试图声明 `0 < 1` ，但没有告诉 Lean 您是想表示自然数之间的不等式还是实数之间的不等式。
+如果您在 #cross-link("/chapters/c03-logic.typ")[sequences and convergence] 中尝试处理数列的极限时遇到过这个问题，那么您可能已经遇到过这种情况，比如您试图声明 `0 < 1` ，但没有告诉 Lean 您是想表示自然数之间的不等式还是实数之间的不等式。
 
 我们的下一个任务是为 `One₁.one` 指定一个符号。由于我们不想与内置的 `1` 符号发生冲突，我们将使用 `𝟙` 。这是通过以下命令实现的，其中第一行告诉 Lean 使用 `One₁.one` 的文档作为符号 `𝟙` 的文档。
 

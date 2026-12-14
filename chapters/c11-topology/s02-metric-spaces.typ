@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "11.2. 度量空间")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 11.2. 度量空间
 
 在上一节中的示例主要关注实数序列。在本节中，我们将提高一点一般性，关注度量空间。 度量空间是一种类型 `X` ，它配备了一个距离函数 `dist : X → X → ℝ` ，这是在 `X = ℝ` 情形下函数 `fun x y ↦ |x - y|` 的一种推广。
 

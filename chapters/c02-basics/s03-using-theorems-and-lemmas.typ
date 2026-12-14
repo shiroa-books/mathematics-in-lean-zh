@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "2.3. 使用定理和引理")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 2.3. 使用定理和引理
 
 重写对于证明等式很有用，但是对于其他类型的定理呢？ 例如，我们如何证明一个不等式，比如在 $b <= c$ 时 $a + e^b <= a + e^c$ ？ 本节我们会着重使用 `apply` 和 `exact` 。
 
@@ -10,7 +11,7 @@
 #check (le_trans : a ≤ b → b ≤ c → a ≤ c)
 ```
 
-`→` 是右结合的，因此 `le_trans` 应该被解释为 `a ≤ b → (b ≤ c → a ≤ c)` 。 详细规则在 #cross-link("/chapters/c03-logic/s01-implication-and-the-universal-quantifier.typ")[implication and the universal quantifier] 一节中解释。 标准库设计者已经将 `le_trans` 中的 `a` , `b` 和 `c` 设置为隐式参数，也就是在使用时从语境中推断。 这样 Lean 就 *不会* 让你显式提供他们(强制显式参数将在后面讨论)。 例如，当假设 `h : a ≤ b` 和 `h' : b ≤ c` 在语境中时，以下所有语句都有效：
+`→` 是右结合的，因此 `le_trans` 应该被解释为 `a ≤ b → (b ≤ c → a ≤ c)` 。 详细规则在 #cross-link("/chapters/c03-logic.typ")[implication and the universal quantifier] 一节中解释。 标准库设计者已经将 `le_trans` 中的 `a` , `b` 和 `c` 设置为隐式参数，也就是在使用时从语境中推断。 这样 Lean 就 *不会* 让你显式提供他们(强制显式参数将在后面讨论)。 例如，当假设 `h : a ≤ b` 和 `h' : b ≤ c` 在语境中时，以下所有语句都有效：
 
 ```lean
 variable (h : a ≤ b) (h' : b ≤ c)
@@ -193,7 +194,7 @@ example : 2 * a * b ≤ a ^ 2 + b ^ 2 := by
   linarith
 ```
 
-好极了！下面是对你的挑战。你可以使用定理 `abs_le'.mpr` 。 你大概还会用到 `constructor` 策略将一个合取分解为两个目标；参见 #cross-link("/chapters/c03-logic/s04-conjunction-and-iff.typ")[conjunction and biimplication] 。
+好极了！下面是对你的挑战。你可以使用定理 `abs_le'.mpr` 。 你大概还会用到 `constructor` 策略将一个合取分解为两个目标；参见 #cross-link("/chapters/c03-logic.typ")[conjunction and biimplication] 。
 
 ```lean
 example : |a * b| ≤ (a ^ 2 + b ^ 2) / 2 := by

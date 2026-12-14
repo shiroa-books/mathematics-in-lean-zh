@@ -8,3 +8,7 @@
 从概念上讲，你可以把类型看作是一组对象的集合。要求每个对象都有一个类型有一些好处。例如，它使得重载像 `+` 这样的符号成为可能，有时它还能缩减冗长的输入，因为 Lean 可以从对象的类型中推断出大量信息。当你将函数应用于错误的参数个数，或将函数应用于错误类型的参数时，类型系统让 Lean 可以标记错误。
 
 Lean 的库确实定义了初等集合论概念。与集合论不同的是，在 Lean 中，集合总是某种类型的对象和集合，例如自然数集合或从实数到实数的函数的集合。类型和集合之间的区别需要一些时间来适应，本章将带你了解其中的要点。
+
+#include "c04-sets-and-functions/s01-sets.typ"
+#include "c04-sets-and-functions/s02-functions.typ"
+#include "c04-sets-and-functions/s03-the-schroeder-bernstein-theorem.typ"

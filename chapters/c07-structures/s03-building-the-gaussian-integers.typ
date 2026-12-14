@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "7.3. 构建高斯整数")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 7.3. 构建高斯整数
 
 现在我们将通过构建一个重要的数学对象—— *高斯整数* ，来说明在 Lean 中代数层次结构的使用，并证明它是欧几里得域。换句话说，按照我们一直在使用的术语，我们将定义高斯整数，并证明它们是欧几里得域结构的一个实例。
 
@@ -38,7 +39,7 @@ instance : Mul GaussInt :=
   ⟨fun x y ↦ ⟨x.re * y.re - x.im * y.im, x.re * y.im + x.im * y.re⟩⟩
 ```
 
-正如在 #cross-link("/chapters/c07-structures/s01-structures.typ")[section structures] 中所提到的，将与某种数据类型相关的所有定义放在同名的命名空间中是个好主意。因此，在与本章相关的 Lean 文件中，这些定义是在 `GaussInt` 命名空间中进行的。 请注意，这里我们直接定义了符号 `0` 、 `1` 、 `+` 、 `-` 和 `*` 的解释，而不是将它们命名为 `GaussInt.zero` 之类的名称并将其分配给这些名称。通常，为定义提供一个明确的名称很有用，例如，用于与 `simp` 和 `rewrite` 一起使用。
+正如在 #cross-link("/chapters/c07-structures.typ")[section structures] 中所提到的，将与某种数据类型相关的所有定义放在同名的命名空间中是个好主意。因此，在与本章相关的 Lean 文件中，这些定义是在 `GaussInt` 命名空间中进行的。 请注意，这里我们直接定义了符号 `0` 、 `1` 、 `+` 、 `-` 和 `*` 的解释，而不是将它们命名为 `GaussInt.zero` 之类的名称并将其分配给这些名称。通常，为定义提供一个明确的名称很有用，例如，用于与 `simp` 和 `rewrite` 一起使用。
 
 ```lean
 theorem zero_def : (0 : GaussInt) = ⟨0, 0⟩ :=

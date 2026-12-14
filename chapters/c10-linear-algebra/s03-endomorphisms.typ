@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "10.3. 自同态")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 10.3. 自同态
 
 线性映射中的一个重要特例是自同态（endomorphisms）：即从向量空间自身映射到自身的线性映射。 自同态特别有趣，因为它们构成了一个 K-代数。具体来说，我们可以在其上对系数属于 K 的多项式进行求值，它们也可能具有特征值和特征向量。
 

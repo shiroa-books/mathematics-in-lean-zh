@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "7.2. 代数结构")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 7.2. 代数结构
 
 为了阐明我们所说的 *代数结构* 这一短语的含义，考虑一些例子会有所帮助。
 
@@ -29,7 +30,7 @@
 
 在处理具有代数结构相关联的类型的元素时，证明助手需要识别该结构并找到相关的定义、定理和符号。 这一切听起来似乎工作量很大，确实如此 。但 Lean 使用一小部分基本机制来完成这些任务。本节的目标是解释这些机制并展示如何使用它们。
 
-第一个要素几乎无需提及，因为它太过显而易见： 从形式上讲，代数结构是 #cross-link("/chapters/c07-structures/s01-structures.typ")[section structures] 中所定义的那种结构。 代数结构是对满足某些公理假设的数据束的规范， 我们在 #cross-link("/chapters/c07-structures/s01-structures.typ")[section structures] 中看到，这正是 `structure` 命令所设计要容纳的内容。 这简直是天作之合！
+第一个要素几乎无需提及，因为它太过显而易见： 从形式上讲，代数结构是 #cross-link("/chapters/c07-structures.typ")[section structures] 中所定义的那种结构。 代数结构是对满足某些公理假设的数据束的规范， 我们在 #cross-link("/chapters/c07-structures.typ")[section structures] 中看到，这正是 `structure` 命令所设计要容纳的内容。 这简直是天作之合！
 
 给定一种数据类型 `α` ，我们可以按如下方式定义 `α` 上的群结构。
 
@@ -44,7 +45,7 @@ structure Group₁ (α : Type*) where
   inv_mul_cancel : ∀ x : α, mul (inv x) x = one
 ```
 
-请注意，在 `group₁` 的定义中，类型 `α` 是一个 *参数* 。因此，您应当将对象 `struc : Group₁ α` 视为是在 `α` 上的一个群结构。我们在 #cross-link("/chapters/c02-basics/s02-proving-identities-in-algebraic-structures.typ")[proving identities in algebraic structures] 中看到，与 `inv_mul_cancel` 相对应的 `mul_inv_cancel` 可以从其他群公理推导出来，所以无需将其添加到定义中。
+请注意，在 `group₁` 的定义中，类型 `α` 是一个 *参数* 。因此，您应当将对象 `struc : Group₁ α` 视为是在 `α` 上的一个群结构。我们在 #cross-link("/chapters/c02-basics.typ")[proving identities in algebraic structures] 中看到，与 `inv_mul_cancel` 相对应的 `mul_inv_cancel` 可以从其他群公理推导出来，所以无需将其添加到定义中。
 
 这个群的定义与 Mathlib 中的 `Group` 定义类似，我们选择使用 `Group₁` 这个名称来区分我们的版本。如果您输入 `#check Group` 并点击定义，您会看到 Mathlib 版本的 `Group` 被定义为扩展了另一个结构；我们稍后会解释如何做到这一点。如果您输入 `#print Group` ，您还会看到 Mathlib 版本的 `Group` 具有许多额外的字段。出于稍后会解释的原因，有时在结构中添加冗余信息是有用的，这样就有额外的字段用于从核心数据定义的对象和函数。现在先别担心这个问题。请放心，我们的简化版本 `Group₁` 在本质上与 Mathlib 使用的群定义相同。
 
@@ -116,7 +117,7 @@ def permGroup {α : Type*} : Group₁ (Equiv.Perm α)
 
 在普通数学中，我们通常认为符号表示与结构是相互独立的。 例如，我们可以考虑群 $(G_1, dot , 1, dot ^{-1})$、$(G_2， circle.tiny ， e， i( dot ))$ 和 $(G_3， +， 0, -)$。 在第一种情况下，我们将二元运算写为 $dot$，单位元为 $1$，逆函数为 $x |-> x^{-1}$。 在第二种和第三种情况下，我们使用所示的符号替代形式。 然而，在 Lean 中对群的概念进行形式化时，符号表示与结构的联系更为紧密。 在 Lean 中，任何 `Group` 的组成部分都命名为 `mul` 、 `one` 和 `inv` ，稍后我们将看到乘法符号是如何与它们关联的。 如果我们想使用加法符号，则使用同构结构 `AddGroup` （加法群的基础结构）。其组成部分命名为 `add` 、 `zero` 和 `neg` ，相关符号也是您所期望的那样。
 
-回想一下我们在 #cross-link("/chapters/c07-structures/s01-structures.typ")[section structures] 中定义的类型 `Point` ，以及在那里定义的加法函数。这些定义在本节附带的示例文件中有所重现。作为练习，请定义一个类似于我们上面定义的 `Group₁` 结构的 `AddGroup₁` 结构，但使用刚刚描述的加法命名方案。在 `Point` 数据类型上定义否定和零，并在 `Point` 上定义 `AddGroup₁` 结构。
+回想一下我们在 #cross-link("/chapters/c07-structures.typ")[section structures] 中定义的类型 `Point` ，以及在那里定义的加法函数。这些定义在本节附带的示例文件中有所重现。作为练习，请定义一个类似于我们上面定义的 `Group₁` 结构的 `AddGroup₁` 结构，但使用刚刚描述的加法命名方案。在 `Point` 数据类型上定义否定和零，并在 `Point` 上定义 `AddGroup₁` 结构。
 
 ```lean
 structure AddGroup₁ (α : Type*) where

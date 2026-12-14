@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "12.1. 初等微分学")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 12.1. 初等微分学
 
 设 `f` 为从实数到实数的函数。讨论 `f` 在单个点处的导数与讨论导数函数是有区别的。 在 Mathlib 中，第一个概念表示如下。
 

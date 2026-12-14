@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "4.2. 函数")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 4.2. 函数
 
 若 `f : α → β` 是一个函数，而 `p` 是一个类型为 `β` 的元素的集合，则 Mathlib 库把 `preimage f p` (记为 `f ⁻¹' p` ) 定义为 `{x | f x ∈ p}` 。表达式 `x ∈ f ⁻¹' p` 简写为 `f x ∈ p` 。这经常很方便，就像在下面例子中看到的这样：
 
@@ -17,7 +18,7 @@ example : f ⁻¹' (u ∩ v) = f ⁻¹' u ∩ f ⁻¹' v := by
   rfl
 ```
 
-若 `s` 是类型为 `α` 的元素的集合，库也把 `image f s` (记为 `f '' s` ) 定义为 `{y | ∃ x, x ∈ s ∧ f x = y}` 。从而假设 `y ∈ f '' s` 分解为三元组 `⟨x, xs, xeq⟩` ，其中 `x : α` 满足假设 `xs : x ∈ s` 和 `xeq : f x = y` 。 `rintro` 策略中的 `rfl` 标签 (见 #cross-link("/chapters/c03-logic/s02-the-existential-quantifier.typ")[the existential quantifier]) 在这类情况下被明确了。
+若 `s` 是类型为 `α` 的元素的集合，库也把 `image f s` (记为 `f '' s` ) 定义为 `{y | ∃ x, x ∈ s ∧ f x = y}` 。从而假设 `y ∈ f '' s` 分解为三元组 `⟨x, xs, xeq⟩` ，其中 `x : α` 满足假设 `xs : x ∈ s` 和 `xeq : f x = y` 。 `rintro` 策略中的 `rfl` 标签 (见 #cross-link("/chapters/c03-logic.typ")[the existential quantifier]) 在这类情况下被明确了。
 
 ```lean
 example : f '' (s ∪ t) = f '' s ∪ f '' t := by

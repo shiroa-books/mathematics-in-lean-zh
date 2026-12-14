@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "3.3. 否定")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 3.3. 否定
 
 符号 `¬` （ `\n` , `\neg`）表示否定，所以 `¬ x < y` 是说 `x` 不小于 `y` ， `¬ x = y` （或者，等价地， `x ≠ y`）是说 `x` 不等于 `y` ，而 `¬ ∃ z, x < z ∧ z < y` 是说不存在 `z` 使其严格位于 `x` 和 `y` 之间。在 Lean 中，符号 `¬ A` 是 `A → False` 的缩写，你可以认为它表示 `A` 导出矛盾。聪明的你会发现，你可以通过引入假设 `h : A` 并证明 `False` 来证明 `¬ A` ，如果你有 `h : ¬ A` 和 `h' : A` ，那么把 `h` 应用于 `h'` 就产生 `False`.
 
@@ -158,7 +159,7 @@ example (x : ℝ) (h : ∀ ε > 0, x ≤ ε) : x ≤ 0 := by
 
 下一节解释 `constructor` 命令及其后分号的使用。
 
-我们以 *爆炸原理* （ex falso）结束本节，它是说从自相矛盾可以得出任何命题。 在 Lean 中，它用 `False.elim` 表示，它对于任何命题 `P` 确认了 `False → P` 。 这似乎是一个奇怪的原理，但它经常出现。我们经常通过分情况来证明定理，有时我们可以证明其中一种情况是矛盾的。 在这种情况下，我们需要断言矛盾确证了目标，这样我们就可以继续下一个目标了。 （在 #cross-link("/chapters/c03-logic/s05-disjunction.typ")[disjunction] 中，我们将看到分情况讨论的实例。）
+我们以 *爆炸原理* （ex falso）结束本节，它是说从自相矛盾可以得出任何命题。 在 Lean 中，它用 `False.elim` 表示，它对于任何命题 `P` 确认了 `False → P` 。 这似乎是一个奇怪的原理，但它经常出现。我们经常通过分情况来证明定理，有时我们可以证明其中一种情况是矛盾的。 在这种情况下，我们需要断言矛盾确证了目标，这样我们就可以继续下一个目标了。 （在 #cross-link("/chapters/c03-logic.typ")[disjunction] 中，我们将看到分情况讨论的实例。）
 
 Lean 提供了多种在出现矛盾时关闭目标的方法。
 

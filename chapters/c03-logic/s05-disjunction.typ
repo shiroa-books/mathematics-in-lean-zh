@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "3.5. 析取")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 3.5. 析取
 
 证明析取 `A ∨ B` （ `\or` ）的典型方式是证明 `A` 或证明 `B` 。 `left` 策略选择 `A` ， `right` 策略选择 `B` 。
 

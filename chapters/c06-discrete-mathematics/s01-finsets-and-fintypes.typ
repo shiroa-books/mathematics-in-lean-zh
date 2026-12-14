@@ -1,9 +1,10 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "6.1. 有限集合和有限类型")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 6.1. 有限集合和有限类型
 
 在 Mathlib 中处理有限集合和有限类型可能会令人困惑，因为库提供了多种处理方式。在这一节中，我们将讨论最常见的方法。
 
-我们已经在 #cross-link("/chapters/c05-elementary-number-theory/s02-induction-and-recursion.typ")[section induction and recursion] 和 #cross-link("/chapters/c05-elementary-number-theory/s03-infinitely-many-primes.typ")[section infinitely many primes] 中遇到了类型 `Finset`。 顾名思义，类型 `Finset α` 的元素是类型 `α` 的元素的有限集合。 我们将这些称为"有限集合"。 `Finset` 数据类型设计为具有计算解释， `Finset α` 的许多基本操作都假设 `α` 具有可判定的相等性， 这保证了有一个算法可以测试 `a : α` 是否是有限集合 `s` 的元素。
+我们已经在 #cross-link("/chapters/c05-elementary-number-theory.typ")[section induction and recursion] 和 #cross-link("/chapters/c05-elementary-number-theory.typ")[section infinitely many primes] 中遇到了类型 `Finset`。 顾名思义，类型 `Finset α` 的元素是类型 `α` 的元素的有限集合。 我们将这些称为"有限集合"。 `Finset` 数据类型设计为具有计算解释， `Finset α` 的许多基本操作都假设 `α` 具有可判定的相等性， 这保证了有一个算法可以测试 `a : α` 是否是有限集合 `s` 的元素。
 
 ```lean
 section

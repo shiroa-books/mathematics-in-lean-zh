@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "2.2. 证明代数结构中的等式")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 2.2. 证明代数结构中的等式
 
 数学中，环由一个对象集合 $R$、运算 $+$ $times$、常数 $0$ 和 $1$、求逆运算 $x |-> -x$ 构成，并满足：
 

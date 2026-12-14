@@ -1,9 +1,10 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "10.1. 向量空间与线性映射")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 10.1. 向量空间与线性映射
 
 = 向量空间 <section>
 
-我们将直接从抽象线性代数开始，讨论定义在任意域上的向量空间。 不过，你也可以在 #cross-link("/chapters/c10-linear-algebra/s04-bases.typ")[Section %s] 中找到关于矩阵的信息，该部分在逻辑上并不依赖于本抽象理论。Mathlib 实际上处理的是更广义的线性代数，使用模（module）一词，但现在我们暂时当作这只是一个古怪的拼写习惯。
+我们将直接从抽象线性代数开始，讨论定义在任意域上的向量空间。 不过，你也可以在 #cross-link("/chapters/c10-linear-algebra.typ")[Section %s] 中找到关于矩阵的信息，该部分在逻辑上并不依赖于本抽象理论。Mathlib 实际上处理的是更广义的线性代数，使用模（module）一词，但现在我们暂时当作这只是一个古怪的拼写习惯。
 
 “设 $K$ 是一个域，且 $V$ 是定义在 $K$ 上的向量空间”（并将其作为后续结论的隐式参数）的表达方式是：
 

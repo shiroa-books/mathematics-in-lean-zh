@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "9.2. 环")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 9.2. 环
 
 = 环、环上的单位元、态射和子环 <section>
 

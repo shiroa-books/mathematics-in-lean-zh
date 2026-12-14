@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "3.4. 合取和双向蕴含")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 3.4. 合取和双向蕴含
 
 合取符号 `∧` （ `\and` ）用于表示“且”。 `constructor` 策略允许你通过分别证明 `A` 和 `B` 来证明形如 `A ∧ B` 的定理。
 

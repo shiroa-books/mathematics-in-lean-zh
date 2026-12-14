@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "9.1. 幺半群与群")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 9.1. 幺半群与群
 
 = 幺半群和同态 <section>
 
@@ -29,7 +30,7 @@ example {M N : Type*} [AddMonoid M] [AddMonoid N] (f : M →+ N) : f 0 = 0 :=
   f.map_zero
 ```
 
-同态其实是一系列映射, 即：同态映射本身和它的一些性质。 #cross-link("/chapters/c08-hierarchies/s02-morphisms.typ")[section hierarchies morphisms] 中对这样的系列映射有解释。 现在，我们发现这也产生了些不妙的效果：我们无法使用常规的函数复合来复合两个映射。对此，有 `MonoidHom.comp` 和 `AddMonoidHom.comp`.
+同态其实是一系列映射, 即：同态映射本身和它的一些性质。 #cross-link("/chapters/c08-hierarchies.typ")[section hierarchies morphisms] 中对这样的系列映射有解释。 现在，我们发现这也产生了些不妙的效果：我们无法使用常规的函数复合来复合两个映射。对此，有 `MonoidHom.comp` 和 `AddMonoidHom.comp`.
 
 ```lean
 example {M N P : Type*} [AddMonoid M] [AddMonoid N] [AddMonoid P]
@@ -111,7 +112,7 @@ example {G : Type*} [Group G] (H : Subgroup G) {x : G} (hx : x ∈ H) :
   H.inv_mem hx
 ```
 
-在以上的例子中, 重要的一点是要理解 `Subgroup G` 是 `G` 的子群的类型，而不是对一个 `Set G` 中元素 `H` 的附加的断言 `IsSubgroup H`. `Subgroup G` 类型已经被赋予了到 `Set G` 的类型转换和一个与 `G` 间的包含关系的判断。 参见 #cross-link("/chapters/c08-hierarchies/s03-subobjects.typ")[section hierarchies subobjects] 以了解这是为何要以及如何完成的。
+在以上的例子中, 重要的一点是要理解 `Subgroup G` 是 `G` 的子群的类型，而不是对一个 `Set G` 中元素 `H` 的附加的断言 `IsSubgroup H`. `Subgroup G` 类型已经被赋予了到 `Set G` 的类型转换和一个与 `G` 间的包含关系的判断。 参见 #cross-link("/chapters/c08-hierarchies.typ")[section hierarchies subobjects] 以了解这是为何要以及如何完成的。
 
 当然，两个子群相同当且仅当它们包含的元素完全相同。这一事实被注册到了 `ext` 策略, 所以你可以像证明两个集合相等一样来证明两个子群相等。
 
@@ -320,7 +321,7 @@ def myMorphism : FreeGroup S →* Perm (Fin 5) :=
 
 最后一个例子, 让我们通过定义一个元素立方为单位来生成一个群 (也即同构于 $ZZ/3$) 并构造从其到 `Perm (Fin 5)` 的态射.
 
-`Unit` 类型只有一个元素，表示为 `()`. 函数 `PresentedGroup` 接受一系列关系, (即一系列某个自由群中的元素), 并将这个自由群模去由这些关系(元素)生成的正规子群, 返回得到的商群. (在 #cross-link("/chapters/c09-groups-and-rings/s01-groups.typ")[quotient groups] 中将展示如何处理更一般的商关系) 为简化定义, 我们使用 `deriving Group` to 直接生成 `myGroup` 上的群实例.
+`Unit` 类型只有一个元素，表示为 `()`. 函数 `PresentedGroup` 接受一系列关系, (即一系列某个自由群中的元素), 并将这个自由群模去由这些关系(元素)生成的正规子群, 返回得到的商群. (在 #cross-link("/chapters/c09-groups-and-rings.typ")[quotient groups] 中将展示如何处理更一般的商关系) 为简化定义, 我们使用 `deriving Group` to 直接生成 `myGroup` 上的群实例.
 
 ```lean
 def myGroup := PresentedGroup {.of () ^ 3} deriving Group

@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "4.1. 集合")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 4.1. 集合
 
 设 `α` 是任意类型，则类型 `Set α` 是 `α` 中的元素组成的集合。这一类型支持常规的集合论运算和关系。例如， `s ⊆ t` 表示 `s` 是 `t` 的子集（ `⊆` 符号是 `\ss` 或 `\sub`），`s ∩ t` 指交集（ `\i` 或 `\cap` ）， `s ∪ t` 指并集（ `\un` 或 `\cup` ）。库中也定义了集合 `univ`, 它包含类型 `α` 的全部元素，以及空集 `∅` （ `\empty` ）。给定 `x : α` 和 `s : Set α`, `x ∈ s` 表示 `x` 属于 `s` （ `\in` 或 `\mem` ，涉及集合成员关系的定理的名字经常含有 `mem`）。 `x ∉ s` （ `\notin` ）是 `¬ x ∈ s` 的缩写。
 

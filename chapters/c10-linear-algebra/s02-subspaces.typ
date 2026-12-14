@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "10.2. 子空间和商空间")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 10.2. 子空间和商空间
 
 = 子空间 <section>
 
@@ -17,7 +18,7 @@ example (U : Submodule K V) {x : V} (hx : x ∈ U) (a : K) :
   U.smul_mem a hx
 ```
 
-在上述例子中，需要理解的是，\`Submodule K V\` 表示 V 上的 K-线性子空间的类型，而非 Set V 中元素 U 的谓词 IsSubmodule U。\`Submodule K V\` 配备了到 Set V 的强制类型转换（coercion）以及对 V 的成员关系谓词。有关该设计的原因及实现方式，可参见 #cross-link("/chapters/c08-hierarchies/s03-subobjects.typ")[section hierarchies subobjects]。
+在上述例子中，需要理解的是，\`Submodule K V\` 表示 V 上的 K-线性子空间的类型，而非 Set V 中元素 U 的谓词 IsSubmodule U。\`Submodule K V\` 配备了到 Set V 的强制类型转换（coercion）以及对 V 的成员关系谓词。有关该设计的原因及实现方式，可参见 #cross-link("/chapters/c08-hierarchies.typ")[section hierarchies subobjects]。
 
 当然，两个子空间相等当且仅当它们包含相同的元素。此性质已被注册用于 ext 策略，后者可用来证明两个子空间相等，方式与证明两个集合相等相同。
 

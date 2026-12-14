@@ -1,7 +1,8 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "5.4. 更多归纳")
+#import "/book.typ": cross-link, lean-output, example-file, callout
 
-在 #cross-link("/chapters/c05-elementary-number-theory/s02-induction-and-recursion.typ")[section induction and recursion] 中，我们看到了如何通过递归在自然数上定义阶乘函数。
+= 5.4. 更多归纳
+
+在 #cross-link("/chapters/c05-elementary-number-theory.typ")[section induction and recursion] 中，我们看到了如何通过递归在自然数上定义阶乘函数。
 
 ```lean
 def fac : ℕ → ℕ

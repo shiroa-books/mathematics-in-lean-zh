@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "13.1. 初等积分")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 13.1. 初等积分
 
 我们首先关注函数在 ℝ 上有限区间的积分。我们可以积分初等函数。
 

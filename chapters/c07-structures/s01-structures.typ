@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "7.1. 定义结构体")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 7.1. 定义结构体
 
 广义上来说， *结构体* 是对特定形式数据集合的约定，包括包含数据的形式以及这些数据要满足的一些约束条件。 而结构体的 *实例* 则是某一组满足约束的具体数据。例如，我们可以规定一个点是由三个实数组成的三元组：
 
@@ -87,7 +88,7 @@ theorem add_x (a b : Point) : (a.add b).x = a.x + b.x :=
   rfl
 ```
 
-与在 #cross-link("/chapters/c05-elementary-number-theory/s02-induction-and-recursion.typ")[section induction and recursion] 中定义递归函数类似，我们定义函数时也可以使用模式匹配。 下面定义的 `addAlt` 和 `addAlt'` 本质上是相同的，形式上的的区别在于我们在后者的定义中使用了匿名构造函数。 虽然以此方式定义函数有时会显得更加简洁，并且结构化 η-规约（structural eta-reduction）也确保了这种简写在定义上的等价性，但这么做可能会为后续的证明带来不便。
+与在 #cross-link("/chapters/c05-elementary-number-theory.typ")[section induction and recursion] 中定义递归函数类似，我们定义函数时也可以使用模式匹配。 下面定义的 `addAlt` 和 `addAlt'` 本质上是相同的，形式上的的区别在于我们在后者的定义中使用了匿名构造函数。 虽然以此方式定义函数有时会显得更加简洁，并且结构化 η-规约（structural eta-reduction）也确保了这种简写在定义上的等价性，但这么做可能会为后续的证明带来不便。
 
 ```lean
 def addAlt : Point → Point → Point

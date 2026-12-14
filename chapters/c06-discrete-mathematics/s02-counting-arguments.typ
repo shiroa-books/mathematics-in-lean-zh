@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "6.2. 计数论证")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 6.2. 计数论证
 
 计数的艺术是组合学的核心部分。 Mathlib 包含了几个用于计数有限集合元素的基本恒等式：
 

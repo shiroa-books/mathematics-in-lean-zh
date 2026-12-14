@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "2.4. apply 和 rw 的更多例子")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 2.4. apply 和 rw 的更多例子
 
 实数上的 `min` 函数是由以下三个事实定义的：
 
@@ -46,7 +47,7 @@ example : min a b = min b a := by
   apply h
 ```
 
-我们将在 #cross-link("/chapters/c03-logic/s01-implication-and-the-universal-quantifier.typ")[implication and the universal quantifier] 中更多地讨论全称量词，但在这里只需说一下，假设 `h` 表示对于任意的 `x` 和 `y`，所需的不等式成立，`intro` 策略引入了任意的 `x` 和 `y` 来证明结论。在 `le_antisymm` 后的第一个 `apply` 隐式使用了 `h a b`，而第二个使用了 `h b a` 。
+我们将在 #cross-link("/chapters/c03-logic.typ")[implication and the universal quantifier] 中更多地讨论全称量词，但在这里只需说一下，假设 `h` 表示对于任意的 `x` 和 `y`，所需的不等式成立，`intro` 策略引入了任意的 `x` 和 `y` 来证明结论。在 `le_antisymm` 后的第一个 `apply` 隐式使用了 `h a b`，而第二个使用了 `h b a` 。
 
 另一个避免重复的方法是使用 `repeat` 策略，它将一个策略（或一个块）尽可能多次地应用。
 
@@ -70,7 +71,7 @@ example : min (min a b) c = min a (min b c) := by
 
 你还可以尝试证明 `max` 的结合律。
 
-有趣的是， `min` 在 `max` 上的分配律就像乘法对加法的分配律一样，反之亦然。 换句话说，在实数上，我们有等式 `min a (max b c) ≤ max (min a b) (min a c)`， 以及将 `max` 和 `min` 交换后的对应版本。 但在下一节中，我们将看到这并 *不* 是从 `≤` 的传递性和自反性以及上面列举的 `min` 和 `max` 的特性推导出来的。 我们需要使用实数上的 `≤` 是 *全序* 的事实，也就是说，它满足 `∀ x y，x ≤ y ∨ y ≤ x` 。 这里的析取符号， `∨` ，代表“或”。在第一种情况下，我们有 `min x y = x`， 而在第二种情况下，我们有 `min x y = y`。我们将在 #cross-link("/chapters/c03-logic/s05-disjunction.typ")[disjunction] 中学习如何根据情况来推理， 但现在我们只会使用不需要拆分情况的例子。
+有趣的是， `min` 在 `max` 上的分配律就像乘法对加法的分配律一样，反之亦然。 换句话说，在实数上，我们有等式 `min a (max b c) ≤ max (min a b) (min a c)`， 以及将 `max` 和 `min` 交换后的对应版本。 但在下一节中，我们将看到这并 *不* 是从 `≤` 的传递性和自反性以及上面列举的 `min` 和 `max` 的特性推导出来的。 我们需要使用实数上的 `≤` 是 *全序* 的事实，也就是说，它满足 `∀ x y，x ≤ y ∨ y ≤ x` 。 这里的析取符号， `∨` ，代表“或”。在第一种情况下，我们有 `min x y = x`， 而在第二种情况下，我们有 `min x y = y`。我们将在 #cross-link("/chapters/c03-logic.typ")[disjunction] 中学习如何根据情况来推理， 但现在我们只会使用不需要拆分情况的例子。
 
 例子：
 

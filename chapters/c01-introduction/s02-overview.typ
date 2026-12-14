@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "1.2. 概述")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 1.2. 概述
 
 简言之，Lean 是用于构建复杂表达式的工具，它基于一种称为 *依值类型论（Dependent type theory）* 的形式语言。
 

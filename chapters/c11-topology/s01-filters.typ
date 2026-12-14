@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "11.1. 滤子")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 11.1. 滤子
 
 类型 `X` 上的 *滤子* 是 `X` 的集合的集合，满足以下三个条件（我们将在下面详细说明）。该概念支持两个相关的想法：
 
@@ -172,7 +173,7 @@ example (u : ℕ → ℝ) (x₀ : ℝ) :
   simp
 ```
 
-现在我们展示一下滤子如何有助于处理对于足够大的数字或对于给定点足够近的点成立的性质。在 #cross-link("/chapters/c03-logic/s06-sequences-and-convergence.typ")[sequences and convergence] 中，我们经常遇到这样的情况：我们知道某个性质 `P n` 对于足够大的 `n` 成立，而另一个性质 `Q n` 对于足够大的 `n` 也成立。使用两次 `cases` 得到了满足 `∀ n ≥ N_P， P n` 和 `∀ n ≥ N_Q， Q n` 的 `N_P` 和 `N_Q` 。通过 `set N := max N_P N_Q` ，我们最终能够证明 `∀ n ≥ N， P n ∧ Q n` 。反复这样做会让人感到厌烦。
+现在我们展示一下滤子如何有助于处理对于足够大的数字或对于给定点足够近的点成立的性质。在 #cross-link("/chapters/c03-logic.typ")[sequences and convergence] 中，我们经常遇到这样的情况：我们知道某个性质 `P n` 对于足够大的 `n` 成立，而另一个性质 `Q n` 对于足够大的 `n` 也成立。使用两次 `cases` 得到了满足 `∀ n ≥ N_P， P n` 和 `∀ n ≥ N_Q， Q n` 的 `N_P` 和 `N_Q` 。通过 `set N := max N_P N_Q` ，我们最终能够证明 `∀ n ≥ N， P n ∧ Q n` 。反复这样做会让人感到厌烦。
 
 我们可以通过注意到“对于足够大的 n， `P n` 和 `Q n` 成立”这一表述意味着我们有 `{n | P n} ∈ atTop` 和 `{n | Q n} ∈ atTop` 来做得更好。由于 `atTop` 是一个滤子，所以 `atTop` 中两个元素的交集仍在 `atTop` 中，因此我们有 `{n | P n ∧ Q n} ∈ atTop` 。书写 `{n | P n} ∈ atTop` 不太美观，但我们可以用更具提示性的记号 `∀ᶠ n in atTop， P n` 。这里的上标 `f` 表示“滤子”。你可以将这个记号理解为对于“非常大的数集”中的所有 `n` ， `P n` 成立。 `∀ᶠ` 记号代表 `Filter.Eventually` ，而引理 `Filter.Eventually.and` 利用滤子的交集性质来实现我们刚才所描述的操作：
 

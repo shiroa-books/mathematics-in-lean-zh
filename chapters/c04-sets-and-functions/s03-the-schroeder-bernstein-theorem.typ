@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "4.3. 施罗德-伯恩斯坦定理")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 4.3. 施罗德-伯恩斯坦定理
 
 我们用一个初等而非平凡的定理结束本章。令 $alpha$ 和 $beta$ 是集合。（在本节的形式化中, 它们实际上会是类型。）假定 $f : alpha → beta$ 和 $g : beta → alpha$ 都是单射。直观上，这意味着 $alpha$ 不大于 $beta$ ，反之亦然。如果 $alpha$ 和 $beta$ 是有限的，这意味着它们具有相同的基数，而这相当于说它们之间存在双射。在十九世纪，康托尔（Cantor）指出，即使当 $alpha$ 和 $beta$ 无穷时，同样的结果也成立。这个结果最终由戴德金（Dedekind）、施罗德（Schröder）和伯恩斯坦（Bernstein）各自独立证明。
 

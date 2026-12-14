@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "3.1. 蕴含和全称量词")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 3.1. 蕴含和全称量词
 
 考察 `#check` 后面的语句：
 
@@ -126,7 +127,7 @@ theorem fnUb_add {f g : α → R} {a b : R} (hfa : FnUb' f a) (hgb : FnUb' g b) 
     FnUb' (fun x ↦ f x + g x) (a + b) := fun x ↦ add_le_add (hfa x) (hgb x)
 ```
 
-你在 #cross-link("/chapters/c02-basics/s02-proving-identities-in-algebraic-structures.typ")[proving identities in algebraic structures] 中已经看到过像这样的方括号，但我们仍未解释它们的含义。为了具体性，在我们的大多数例子中，我们专注于实数，但 Mathlib 包含一些具有更通用的定义和定理。
+你在 #cross-link("/chapters/c02-basics.typ")[proving identities in algebraic structures] 中已经看到过像这样的方括号，但我们仍未解释它们的含义。为了具体性，在我们的大多数例子中，我们专注于实数，但 Mathlib 包含一些具有更通用的定义和定理。
 
 再举一个隐藏全称量词的例子， Mathlib 定义了一个谓词 `Monotone` ，表示函数相对于参数是非递减的：
 

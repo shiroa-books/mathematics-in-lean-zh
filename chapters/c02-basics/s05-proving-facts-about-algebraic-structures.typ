@@ -1,7 +1,8 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "2.5. 证明关于代数结构的命题")
+#import "/book.typ": cross-link, lean-output, example-file, callout
 
-在 #cross-link("/chapters/c02-basics/s02-proving-identities-in-algebraic-structures.typ")[proving identities in algebraic structures] 中， 我们看到许多关于实数的常见恒等式适用于更一般的代数结构类，比如交换环。 我们还有其他代数结构，例如，\*\*偏序\*\* 是一个具有二元关系的集合，该关系是自反的、传递的和反对称的，就像实数上的 `≤` 。
+= 2.5. 证明关于代数结构的命题
+
+在 #cross-link("/chapters/c02-basics.typ")[proving identities in algebraic structures] 中， 我们看到许多关于实数的常见恒等式适用于更一般的代数结构类，比如交换环。 我们还有其他代数结构，例如，\*\*偏序\*\* 是一个具有二元关系的集合，该关系是自反的、传递的和反对称的，就像实数上的 `≤` 。
 
 ```lean
 variable {α : Type*} [PartialOrder α]

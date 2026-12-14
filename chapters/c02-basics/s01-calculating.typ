@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "2.1. 计算")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 2.1. 计算
 
 通常我们学习数学计算时并不将其视为证明。 但是，当我们像 Lean 要求的那样验证计算中的每一步时，最终的结果就是一个证明，我们在证明了算式的左侧等于右侧。
 

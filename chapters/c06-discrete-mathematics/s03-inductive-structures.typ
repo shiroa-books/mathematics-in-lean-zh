@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "6.3. 归纳定义的类型")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 6.3. 归纳定义的类型
 
 Lean 的基础允许我们定义归纳类型，即从底向上生成实例的数据类型。 例如，元素类型为 `α` 的列表的数据类型 `List α` 是通过从空列表 `nil` 开始生成的， 并且通过依次将元素添加到列表的前面。 下面我们将定义一个二叉树的类型 `BinTree`，其元素是通过从空树开始生成的， 然后通过将新节点附加到两个现有树来构建新树。
 

@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "3.6. 序列和收敛")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 3.6. 序列和收敛
 
 来做一些真正的数学！ 在 Lean 中，我们可以把实数序列 $s_0, s_1, s_2, dots.h$ 写成函数 `s : ℕ → ℝ` 。 我们称这个序列 *收敛* 到数 $a$ ， 如果对任意 $epsilon > 0$ ， 存在一个位置，在该位置之后，序列留在距离 $a$ 不超过 $epsilon$ 的范围内， 也就是说，存在数 $N$, 使得对于任意 $n >= N$ ， $| s_n - a | < epsilon$ 。
 
@@ -158,4 +159,4 @@ def ConvergesTo' (s : α → ℝ) (a : ℝ) :=
   ∀ ε > 0, ∃ N, ∀ n ≥ N, |s n - a| < ε
 ```
 
-在 #cross-link("/chapters/c11-topology/s01-filters.typ")[filters] 中，我们将看到 Mathlib 有更一般的机制来处理收敛，它不仅抽象化了定义域和值域的特定特征，还在抽象意义下统一了不同类型的收敛。
+在 #cross-link("/chapters/c11-topology.typ")[filters] 中，我们将看到 Mathlib 有更一般的机制来处理收敛，它不仅抽象化了定义域和值域的特定特征，还在抽象意义下统一了不同类型的收敛。

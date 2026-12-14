@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "5.3. 无穷多个素数")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 5.3. 无穷多个素数
 
 让我们继续探讨归纳法和递归法，这次以另一个数学标准为例：证明存在无穷多个素数。一种表述方式是：对于每一个自然数 $n$ ，都存在一个大于 $n$ 的素数。要证明这一点，设 $p$ 是 $n！ + 1$ 的任意一个素因数。如果 $p$ 小于或等于 $n$ ，那么它能整除 $n！$ 。由于它也能整除 $n！ + 1$ ，所以它能整除 1 ，这与事实相悖。因此 $p$ 大于 $n$ 。
 

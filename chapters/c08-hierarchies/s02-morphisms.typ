@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "8.2. 态射")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 8.2. 态射
 
 到目前为止，在本章我们讨论了如何创建数学结构的层次结构。 但定义结构的工作尚未完成，除非我们有了态射。这里主要有两种方法。最显而易见的方法是在函数上定义一个谓词。
 

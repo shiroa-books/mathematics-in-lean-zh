@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "5.1. 无理数根")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 5.1. 无理数根
 
 让我们从古希腊人已知的一个事实开始，即根号 2 是无理数。如果我们假设并非如此，那么我们可以将根号 2 写成最简分数形式 $sqrt(2) = a / b$ 。两边平方得到 $a^2 = 2 b^2$ ，这表明 a 是偶数。如果设 a = 2c ，则有 $4c^2 = 2 b^2$ ，从而得出 $b^2 = 2 c^2$ 。这表明 b 也是偶数，与我们假设 a / b 已化为最简形式相矛盾。
 
@@ -20,7 +21,7 @@ example : Nat.Coprime 12 7 := by norm_num
 example : Nat.gcd 12 8 = 4 := by norm_num
 ```
 
-我们在 #cross-link("/chapters/c02-basics/s04-more-on-order-and-divisibility.typ")[more on order and divisibility] 中已经遇到过 gcd 函数。对于整数也有一个 gcd 版本；我们将在下面讨论不同数系之间的关系。甚至还有适用于一般代数结构类别的通用 gcd 函数以及通用的 `Prime` 和 `Coprime` 概念。在下一章中，我们将了解 Lean 是如何处理这种通用性的。与此同时，在本节中，我们将把注意力限制在自然数上。
+我们在 #cross-link("/chapters/c02-basics.typ")[more on order and divisibility] 中已经遇到过 gcd 函数。对于整数也有一个 gcd 版本；我们将在下面讨论不同数系之间的关系。甚至还有适用于一般代数结构类别的通用 gcd 函数以及通用的 `Prime` 和 `Coprime` 概念。在下一章中，我们将了解 Lean 是如何处理这种通用性的。与此同时，在本节中，我们将把注意力限制在自然数上。
 
 我们还需要素数的概念，即 `Nat.Prime` 。 定理 `Nat.prime_def_lt` 提供了一个常见的特征描述， 而 `Nat.Prime.eq_one_or_self_of_dvd` 则提供了另一种。
 

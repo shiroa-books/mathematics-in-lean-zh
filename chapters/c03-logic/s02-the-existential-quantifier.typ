@@ -1,7 +1,8 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "3.2. 存在量词")
+#import "/book.typ": cross-link, lean-output, example-file, callout
 
-存在量词 `∃` （ `\ex` ）用于表示短语“存在” 。Lean 中的形式表达式 `∃ x : ℝ, 2 < x ∧ x < 3` 是说存在一个介于2到3之间的实数。（我们将在 #cross-link("/chapters/c03-logic/s04-conjunction-and-iff.typ")[conjunction and biimplication] 探讨合取符号。）证明这种语句的典型方式是给出一个实数并说明它具有语句指出的性质。我们可以用 `5 / 2` 输入2.5这个数，或者，当 Lean 无法从上下文推断出我们想输入实数时，用 `(5 : ℝ) / 2` 输入，它具有所需的性质，而 `norm_num` 策略可以证明它符合描述。
+= 3.2. 存在量词
+
+存在量词 `∃` （ `\ex` ）用于表示短语“存在” 。Lean 中的形式表达式 `∃ x : ℝ, 2 < x ∧ x < 3` 是说存在一个介于2到3之间的实数。（我们将在 #cross-link("/chapters/c03-logic.typ")[conjunction and biimplication] 探讨合取符号。）证明这种语句的典型方式是给出一个实数并说明它具有语句指出的性质。我们可以用 `5 / 2` 输入2.5这个数，或者，当 Lean 无法从上下文推断出我们想输入实数时，用 `(5 : ℝ) / 2` 输入，它具有所需的性质，而 `norm_num` 策略可以证明它符合描述。
 
 我们有一些方式可以把信息聚合在一起。给定一个以存在量词开头的目标，则 `use` 策略可用于提供对象，留下证明其属性的目标。
 
@@ -158,7 +159,7 @@ theorem sumOfSquares_mul {x y : α} (sosx : SumOfSquares x) (sosy : SumOfSquares
   ring
 ```
 
-这个证明并未给出太多直觉洞见，现在我们展示证明思路。 *高斯整数* 是形如 $a + b i$ 的数，其中 $a$ 和 $b$ 是整数，而 $i = sqrt(-1)$ 。 根据定义，高斯整数 $a + b i$ 的 *范数* 是 $a^2 + b^2$ 。 所以高斯整数的范数是平方和，且任意平方和都可以这样表示。 上述定理反映了一个事实，即高斯整数的乘积的范数等于范数的乘积： 若 $x$ 是 $a + b i$ 的范数，且 $y$ 是 $c + d i$ 的范数， 则 $x y$ 是 $(a + b i) (c + d i)$ 的范数。 我们充满惊人注意力的证明说明了这样一个事实：最容易形式化的证明并不总是最透彻的。 在 #cross-link("/chapters/c07-structures/s03-building-the-gaussian-integers.typ")[section building the gaussian integers] 中，我们将为你介绍定义高斯整数的方法，并利用它们提供另一种证明。
+这个证明并未给出太多直觉洞见，现在我们展示证明思路。 *高斯整数* 是形如 $a + b i$ 的数，其中 $a$ 和 $b$ 是整数，而 $i = sqrt(-1)$ 。 根据定义，高斯整数 $a + b i$ 的 *范数* 是 $a^2 + b^2$ 。 所以高斯整数的范数是平方和，且任意平方和都可以这样表示。 上述定理反映了一个事实，即高斯整数的乘积的范数等于范数的乘积： 若 $x$ 是 $a + b i$ 的范数，且 $y$ 是 $c + d i$ 的范数， 则 $x y$ 是 $(a + b i) (c + d i)$ 的范数。 我们充满惊人注意力的证明说明了这样一个事实：最容易形式化的证明并不总是最透彻的。 在 #cross-link("/chapters/c07-structures.typ")[section building the gaussian integers] 中，我们将为你介绍定义高斯整数的方法，并利用它们提供另一种证明。
 
 在存在量词中解包等式，然后用它来重写目标中的表达式的模式经常出现，以至于 `rcases` 策略提供了一个缩写： 如果使用关键字 `rfl` 代替新的标识符，`rcases` 就会自动进行重写（这一技巧不适用于模式匹配的 lambda）。
 

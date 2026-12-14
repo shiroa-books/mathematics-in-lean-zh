@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "8.3. 子对象")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 8.3. 子对象
 
 定义了一些代数结构及其态射之后，下一步是考虑继承这种代数结构的集合，例如子群或子环。 这在很大程度上与我们之前的话题重叠。实际上， `X` 中的一个集合是作为从 `X` 到 `Prop` 的函数来实现的，因此子对象是满足特定谓词的函数。 因此，我们可以重用许多导致 `DFunLike` 类及其后代的想法。 我们不会重用 `DFunLike` 本身，因为这会破坏从 `Set X` 到 `X → Prop` 的抽象屏障。取而代之的是有一个 `SetLike` 类。该类不是将一个嵌入包装到函数类型中，而是将其包装到 `Set` 类型中，并定义相应的强制转换和 `Membership` 实例。
 

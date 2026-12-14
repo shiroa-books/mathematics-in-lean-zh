@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "10.4. 矩阵、基和维度")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 10.4. 矩阵、基和维度
 
 = 矩阵 <matrices>
 

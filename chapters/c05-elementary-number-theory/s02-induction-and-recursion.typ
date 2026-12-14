@@ -1,5 +1,6 @@
-#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
-#show: book-page.with(title: "5.2. 归纳与递归")
+#import "/book.typ": cross-link, lean-output, example-file, callout
+
+= 5.2. 归纳与递归
 
 自然数集 $NN = \{ 0, 1, 2, dots.h \}$ 不仅本身具有根本的重要性，而且在新数学对象的构建中也起着核心作用。 Lean 的基础允许我们声明 *归纳类型* ，这些类型由给定的 *构造子* 列表归纳生成。 在 Lean 中，自然数是这样声明的。
 
